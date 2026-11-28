@@ -248,6 +248,11 @@ footer a:hover{color:var(--ink)}
 @media(min-width:1001px){.service-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.service-grid h3{font-size:22px}}
 @media(min-width:760px) and (max-width:1000px){.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .service-grid h3{margin-bottom:12px}
+.proj-video img,.proj-video video{display:block;width:100%;height:480px;object-fit:cover;object-position:58% 50%}.proj-video video{position:absolute;inset:0;opacity:0;transition:opacity .3s}.proj-video.is-ready video{opacity:1}.proj-video .proj-name{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:56px 20px 18px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));color:#fff;font:400 20px/1.25 var(--f-display);letter-spacing:-.01em;opacity:0;transition:opacity .25s;pointer-events:none}.proj-video:hover .proj-name,.proj-video:focus-visible .proj-name{opacity:1}@media(hover:none){.proj-video .proj-name{opacity:1}}@media(max-width:759px){.proj-video .proj-name{font-size:17px;padding:44px 14px 14px}}
+.proj-video .play{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(20,20,20,.7);z-index:1}.proj-video .play::after{content:"";position:absolute;left:13px;top:10px;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}.proj-video.is-playing .play{opacity:0}
+#video-dialog video{display:block;max-width:85vw;max-height:78vh;width:auto;height:auto;margin:auto;background:#000}
+@media(min-width:760px) and (max-width:1000px){.proj-video img,.proj-video video{height:400px}}@media(max-width:759px){.proj-video img,.proj-video video{height:400px}}
+@media(min-width:1001px){.p3d-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -263,6 +268,7 @@ footer a:hover{color:var(--ink)}
       <div class="grid p3d-grid">
 <a class="p3d" href="cocina-3-0/" data-track="portada abrir cocina-3-0" aria-label="Cocina en U: abrir el modelo 3D"><img src="img/cocina-3-0-1080.jpg" srcset="img/cocina-3-0-540.jpg 540w, img/cocina-3-0-1080.jpg 1080w" sizes="(min-width:760px) 50vw, 100vw" width="1080" height="810" loading="lazy" alt="Cocina en U con mesada de granito negro, frentes gris cashmere y torre de horno y microondas"><video muted loop playsinline preload="auto" src="img/cocina-en-u-clip.mp4?v=2" aria-hidden="true" tabindex="-1"></video><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3 12 12l8-4.7M12 12v9.2"/></svg>Visor 3D</span><span class="proj-name">Cocina en U</span></a>
 <a class="p3d" href="escritorio-biblioteca/" data-track="portada abrir escritorio-biblioteca" aria-label="Escritorio con biblioteca: abrir el modelo 3D"><img src="escritorio-biblioteca/tarjeta-1080.jpg" srcset="escritorio-biblioteca/tarjeta-540.jpg 540w, escritorio-biblioteca/tarjeta-1080.jpg 1080w" sizes="(min-width:760px) 50vw, 100vw" width="1080" height="810" loading="lazy" alt="Fotomontaje del escritorio con biblioteca blanca, estantería de metal con plantas y vista al balcón"><video muted loop playsinline preload="auto" src="img/escritorio-biblioteca-clip.mp4?v=2" aria-hidden="true" tabindex="-1"></video><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3 12 12l8-4.7M12 12v9.2"/></svg>Visor 3D</span><span class="proj-name">Escritorio con biblioteca</span></a>
+<a class="p3d" href="escritorio-home-office/" data-track="portada abrir escritorio-home-office" aria-label="Escritorio home office: abrir el modelo 3D"><img src="escritorio-home-office/tarjeta-1080.jpg" srcset="escritorio-home-office/tarjeta-540.jpg 540w, escritorio-home-office/tarjeta-1080.jpg 1080w" sizes="(min-width:760px) 50vw, 100vw" width="1080" height="810" loading="lazy" alt="Escritorio para dos personas con dos cajoneras blancas y tapa de madera"><video muted loop playsinline preload="auto" src="img/escritorio-home-office-clip.mp4" aria-hidden="true" tabindex="-1"></video><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3 12 12l8-4.7M12 12v9.2"/></svg>Visor 3D</span><span class="proj-name">Escritorio home office</span></a>
       </div>
     </div>
   <section class="ba" aria-labelledby="h-ba">
@@ -445,12 +451,17 @@ d.addEventListener('touchend',function(e){if(x0===null||set.length<2)return;var 
   pv.addEventListener('click',function(){go(-1);});nx.addEventListener('click',function(){go(1);});
   tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
  var hover=window.matchMedia&&matchMedia('(hover:hover)').matches,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
- var cards=[].slice.call(document.querySelectorAll('.p3d'));
+ var cards=[].slice.call(document.querySelectorAll('.p3d,.proj-video'));
  cards.forEach(function(c){var v=c.querySelector('video');if(!v)return;function rdy(){c.classList.add('is-ready');}if(v.readyState>=2)rdy();else v.addEventListener('loadeddata',rdy);});
  function on(c){var v=c.querySelector('video');if(!v||calm)return;var pr=v.play();c.classList.add('is-playing');if(pr&&pr.catch)pr.catch(function(){c.classList.remove('is-playing');});}
  function off(c){var v=c.querySelector('video');if(!v)return;v.pause();c.classList.remove('is-playing');try{v.currentTime=0;}catch(e){}}
  if(hover){cards.forEach(function(c){c.addEventListener('mouseenter',function(){on(c);});c.addEventListener('mouseleave',function(){off(c);});c.addEventListener('focus',function(){on(c);});c.addEventListener('blur',function(){off(c);});});}
  else if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on(e.target);else off(e.target);});},{threshold:.6});cards.forEach(function(c){io.observe(c);});}
 })();
+</script><dialog class="photo-dialog" id="video-dialog" aria-label="Video del proyecto"><div class="photo-bar"><span id="video-title"></span><button type="button" id="video-close">Cerrar ×</button></div><video id="video-large" controls muted playsinline loop></video></dialog><script>
+(function(){var d=document.getElementById('video-dialog'),v=document.getElementById('video-large'),t=document.getElementById('video-title');
+document.querySelectorAll('.proj-video').forEach(function(a){a.addEventListener('click',function(e){if(!d.showModal)return;e.preventDefault();v.src=a.getAttribute('href');t.textContent=a.querySelector('.proj-name').textContent;d.showModal();var p=v.play();if(p&&p.catch)p.catch(function(){});if(window.RHRTrack)RHRTrack('portada video placard');});});
+function close(){v.pause();d.close();}
+document.getElementById('video-close').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){v.pause();});})();
 </script></body>
 </html>
