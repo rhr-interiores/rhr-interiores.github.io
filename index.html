@@ -267,6 +267,11 @@ footer a:hover{color:var(--ink)}
 .photo-dialog .photo-nav:hover{background:none;opacity:.75}
 .car-track.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}.car-track.dragging *{pointer-events:none}.car-track.nosnap{scroll-snap-type:none}
 @media(hover:hover){.car-track{cursor:grab}}
+/* Propuestas 3D como carrusel */
+.p3d-car .car-track.p3d-grid{display:flex;gap:24px}
+.p3d-car .car-track>.p3d{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;min-width:0}
+@media(min-width:760px) and (max-width:1000px){.p3d-car .car-track>.p3d{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:759px){.p3d-car .car-track.p3d-grid{gap:14px}.p3d-car .car-track>.p3d{flex-basis:84%}}
 </style>
 </head>
 <body>
@@ -279,11 +284,11 @@ footer a:hover{color:var(--ink)}
         <p class="eyebrow">Propuestas en 3D</p>
         <p class="lead">Tocá una propuesta para recorrerla en 3D, sin instalar nada.</p>
       </div>
-      <div class="grid p3d-grid">
+      <div class="carousel p3d-car" id="p3dCarousel"><button type="button" class="car-nav prev" aria-label="Propuestas anteriores" hidden>‹</button><div class="car-track p3d-grid">
 <a class="p3d" href="cocina-3-0/" data-track="portada abrir cocina-3-0" aria-label="Cocina en U: abrir el modelo 3D"><img src="img/cocina-3-0-1080.jpg" srcset="img/cocina-3-0-540.jpg 540w, img/cocina-3-0-1080.jpg 1080w" sizes="(min-width:760px) 50vw, 100vw" width="1080" height="810" loading="lazy" alt="Cocina en U con mesada de granito negro, frentes gris cashmere y torre de horno y microondas"><video muted loop playsinline preload="auto" src="img/cocina-en-u-clip.mp4?v=2" aria-hidden="true" tabindex="-1"></video><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3 12 12l8-4.7M12 12v9.2"/></svg>Visor 3D</span><span class="proj-name">Cocina en U</span></a>
 <a class="p3d" href="escritorio-biblioteca/" data-track="portada abrir escritorio-biblioteca" aria-label="Escritorio con biblioteca: abrir el modelo 3D"><img src="escritorio-biblioteca/tarjeta-1080.jpg" srcset="escritorio-biblioteca/tarjeta-540.jpg 540w, escritorio-biblioteca/tarjeta-1080.jpg 1080w" sizes="(min-width:760px) 50vw, 100vw" width="1080" height="810" loading="lazy" alt="Fotomontaje del escritorio con biblioteca blanca, estantería de metal con plantas y vista al balcón"><video muted loop playsinline preload="auto" src="img/escritorio-biblioteca-clip.mp4?v=2" aria-hidden="true" tabindex="-1"></video><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3 12 12l8-4.7M12 12v9.2"/></svg>Visor 3D</span><span class="proj-name">Escritorio con biblioteca</span></a>
 <a class="p3d" href="escritorio-home-office/" data-track="portada abrir escritorio-home-office" aria-label="Escritorio home office: abrir el modelo 3D"><img src="escritorio-home-office/tarjeta-1080.jpg?v=2" srcset="escritorio-home-office/tarjeta-540.jpg?v=2 540w, escritorio-home-office/tarjeta-1080.jpg?v=2 1080w" sizes="(min-width:760px) 50vw, 100vw" width="1080" height="810" loading="lazy" alt="Escritorio para dos personas con dos cajoneras blancas y tapa de madera"><video muted loop playsinline preload="auto" src="img/escritorio-home-office-clip.mp4?v=2" aria-hidden="true" tabindex="-1"></video><span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.3v9.4l-8 4.5-8-4.5V7.3z"/><path d="M4 7.3 12 12l8-4.7M12 12v9.2"/></svg>Visor 3D</span><span class="proj-name">Escritorio home office</span></a>
-      </div>
+      </div><button type="button" class="car-nav next" aria-label="Más propuestas" hidden>›</button></div>
     </div>
   <section class="ba" aria-labelledby="h-ba">
     <div class="wrap">
@@ -478,43 +483,47 @@ document.querySelectorAll('.proj-video').forEach(function(a){a.addEventListener(
 function close(){v.pause();d.close();}
 document.getElementById('video-close').addEventListener('click',close);d.addEventListener('click',function(e){if(e.target===d)close();});d.addEventListener('close',function(){v.pause();});})();
 </script><script>
-/* Carrusel de proyectos: infinito, automático y arrastrable */
+/* Carruseles (proyectos y propuestas 3D): infinitos, automáticos y arrastrables */
 (function(){
- var car=document.getElementById('projCarousel'); if(!car)return;
- var tr=car.querySelector('.car-track'), items=[].slice.call(tr.querySelectorAll('.proj')); if(items.length<2)return;
- var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
- function mk(){var f=document.createDocumentFragment();items.forEach(function(it,i){var c=it.cloneNode(true);c.setAttribute('aria-hidden','true');c.dataset.cloneOf=i;c.querySelectorAll('a,button').forEach(function(a){a.tabIndex=-1;});vid(c);f.appendChild(c);});return f;}
- /* videos de las copias: mismo comportamiento que las tarjetas originales */
- var hov=window.matchMedia&&matchMedia('(hover:hover)').matches,vio=(!hov&&'IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){(e.isIntersecting?von:voff)(e.target);});},{threshold:.6}):null;
- function von(a){var v=a.querySelector('video');if(!v||calm)return;var pr=v.play();a.classList.add('is-playing');if(pr&&pr.catch)pr.catch(function(){a.classList.remove('is-playing');});}
- function voff(a){var v=a.querySelector('video');if(!v)return;v.pause();a.classList.remove('is-playing');try{v.currentTime=0;}catch(e){}}
- function vid(c){c.querySelectorAll('.proj-video').forEach(function(a){var v=a.querySelector('video');if(!v)return;a.classList.remove('is-playing');if(v.readyState>=2)a.classList.add('is-ready');else v.addEventListener('loadeddata',function(){a.classList.add('is-ready');});if(hov){a.addEventListener('mouseenter',function(){von(a);});a.addEventListener('mouseleave',function(){voff(a);});}else if(vio)vio.observe(a);});}
- tr.insertBefore(mk(),tr.firstChild); tr.appendChild(mk());
- tr.addEventListener('click',function(e){var c=e.target.closest('[data-clone-of]');if(!c)return;var a=e.target.closest('a');if(!a)return;e.preventDefault();var o=items[+c.dataset.cloneOf].querySelector('.proj-cover');if(o)o.click();},true);
- function step(){var it=items[0];return it.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||getComputedStyle(tr).gap||0);}
- function setW(){return items[items.length-1].offsetLeft+items[items.length-1].offsetWidth+parseFloat(getComputedStyle(tr).columnGap||0)-items[0].offsetLeft;}
- function jump(dx){tr.classList.add('nosnap');tr.style.scrollBehavior='auto';tr.scrollLeft+=dx;requestAnimationFrame(function(){tr.style.scrollBehavior='';tr.classList.remove('nosnap');});}
- function home(){var x=items[0].offsetLeft-tr.offsetLeft;tr.style.scrollBehavior='auto';tr.scrollLeft=x;tr.style.scrollBehavior='';}
- function wrap(){var w=setW(),x0=items[0].offsetLeft-tr.offsetLeft;if(tr.scrollLeft<x0-w*0.5)jump(w);else if(tr.scrollLeft>x0+w*0.5)jump(-w);}
- requestAnimationFrame(home); addEventListener('load',home); addEventListener('resize',home);
- var t=null; tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){if(!dragging)wrap();},140);},{passive:true});
- /* flechas: siempre visibles, sin final */
- [['.prev',-1],['.next',1]].forEach(function(p){var old=car.querySelector('.car-nav'+p[0]);if(!old)return;var b=old.cloneNode(true);b.hidden=false;old.replaceWith(b);b.addEventListener('click',function(){go(p[1]);hold(6000);});});
- function go(d){wrap();tr.scrollBy({left:d*step(),behavior:calm?'auto':'smooth'});}
- /* arrastre con el mouse (en el celular ya se desliza con el dedo) */
- var dragging=false,moved=false,sx=0,sl=0;
- tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dragging=true;moved=false;sx=e.clientX;sl=tr.scrollLeft;hold(6000);});
- addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;tr.classList.add('dragging');}if(moved){tr.style.scrollBehavior='auto';tr.scrollLeft=sl-dx;}});
- addEventListener('pointerup',function(){if(!dragging)return;dragging=false;tr.style.scrollBehavior='';if(moved){var k=Math.round((tr.scrollLeft-(items[0].offsetLeft-tr.offsetLeft))/step());tr.classList.remove('dragging');tr.scrollTo({left:items[0].offsetLeft-tr.offsetLeft+k*step(),behavior:'smooth'});}});
- tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
- tr.addEventListener('dragstart',function(e){e.preventDefault();});
- /* avance automático */
- var until=0,hover=false,inView=true;
- function hold(ms){until=Date.now()+ms;}
- car.addEventListener('mouseenter',function(){hover=true;});car.addEventListener('mouseleave',function(){hover=false;});
- tr.addEventListener('touchstart',function(){hold(8000);},{passive:true});
- if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;},{threshold:.3}).observe(car);
- if(!calm)setInterval(function(){if(hover||dragging||!inView||document.hidden||Date.now()<until||document.querySelector('dialog[open]'))return;go(1);},4000);
+ var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches, hoverDev=window.matchMedia&&matchMedia('(hover:hover)').matches;
+ function vid(c){var v=c.querySelector('video');if(!v)return;var card=v.closest('.p3d,.proj-video');if(!card)return;
+  function rdy(){card.classList.add('is-ready');} if(v.readyState>=2)rdy();else v.addEventListener('loadeddata',rdy);
+  function on(){if(calm)return;var r=v.play();card.classList.add('is-playing');if(r&&r.catch)r.catch(function(){card.classList.remove('is-playing');});}
+  function off(){v.pause();card.classList.remove('is-playing');try{v.currentTime=0;}catch(e){}}
+  if(hoverDev){card.addEventListener('mouseenter',on);card.addEventListener('mouseleave',off);}
+  else if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?on():off();});},{threshold:.6}).observe(card);}
+ function init(car,itemSel){
+  var tr=car.querySelector('.car-track'), items=[].slice.call(tr.children).filter(function(n){return n.matches(itemSel);});
+  if(items.length<2||tr.scrollWidth<=tr.clientWidth+4)return; car.classList.add('is-loop');
+  function mk(){var f=document.createDocumentFragment();items.forEach(function(it,i){var c=it.cloneNode(true);c.setAttribute('aria-hidden','true');c.dataset.cloneOf=i;c.tabIndex=-1;c.querySelectorAll('a,button').forEach(function(a){a.tabIndex=-1;});f.appendChild(c);vid(c);});return f;}
+  tr.insertBefore(mk(),tr.firstChild); tr.appendChild(mk());
+  tr.addEventListener('click',function(e){var c=e.target.closest('[data-clone-of]');if(!c||moved)return;e.preventDefault();e.stopPropagation();var o=items[+c.dataset.cloneOf];var t=o.matches('a')?o:o.querySelector('.proj-cover');if(t)t.click();},true);
+  function gap(){return parseFloat(getComputedStyle(tr).columnGap)||0;}
+  function step(){return items[0].getBoundingClientRect().width+gap();}
+  function x0(){return items[0].offsetLeft-tr.offsetLeft;}
+  function setW(){var l=items[items.length-1];return l.offsetLeft+l.offsetWidth+gap()-items[0].offsetLeft;}
+  function jump(dx){tr.classList.add('nosnap');tr.style.scrollBehavior='auto';tr.scrollLeft+=dx;requestAnimationFrame(function(){tr.style.scrollBehavior='';tr.classList.remove('nosnap');});}
+  function home(){tr.style.scrollBehavior='auto';tr.scrollLeft=x0();tr.style.scrollBehavior='';}
+  function wrap(){var w=setW();if(tr.scrollLeft<x0()-w*0.5)jump(w);else if(tr.scrollLeft>x0()+w*0.5)jump(-w);}
+  requestAnimationFrame(home); addEventListener('load',home); addEventListener('resize',home);
+  var t=null; tr.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){if(!dragging)wrap();},140);},{passive:true});
+  [['.prev',-1],['.next',1]].forEach(function(p){var old=car.querySelector('.car-nav'+p[0]);if(!old)return;var b=old.cloneNode(true);b.hidden=false;old.replaceWith(b);b.addEventListener('click',function(){go(p[1]);hold(6000);});});
+  function go(d){wrap();tr.scrollBy({left:d*step(),behavior:calm?'auto':'smooth'});}
+  var dragging=false,moved=false,sx=0,sl=0;
+  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dragging=true;moved=false;sx=e.clientX;sl=tr.scrollLeft;hold(6000);});
+  addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-sx;if(!moved&&Math.abs(dx)>5){moved=true;tr.classList.add('dragging');}if(moved){tr.style.scrollBehavior='auto';tr.scrollLeft=sl-dx;}});
+  addEventListener('pointerup',function(){if(!dragging)return;dragging=false;tr.style.scrollBehavior='';if(moved){var k=Math.round((tr.scrollLeft-x0())/step());tr.classList.remove('dragging');tr.scrollTo({left:x0()+k*step(),behavior:'smooth'});setTimeout(function(){moved=false;},50);}});
+  tr.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();}},true);
+  tr.addEventListener('dragstart',function(e){e.preventDefault();});
+  var until=0,hover=false,inView=true;
+  function hold(ms){until=Date.now()+ms;}
+  car.addEventListener('mouseenter',function(){hover=true;});car.addEventListener('mouseleave',function(){hover=false;});
+  tr.addEventListener('touchstart',function(){hold(8000);},{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){inView=es[0].isIntersecting;},{threshold:.3}).observe(car);
+  if(!calm)setInterval(function(){if(hover||dragging||!inView||document.hidden||Date.now()<until||document.querySelector('dialog[open]'))return;go(1);},itemSel==='.p3d'?5000:4000);
+ }
+ var pc=document.getElementById('projCarousel'); if(pc)init(pc,'.proj');
+ var tc=document.getElementById('p3dCarousel'); if(tc)init(tc,'.p3d');
 })();
 </script></body>
 </html>
