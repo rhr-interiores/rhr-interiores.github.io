@@ -272,6 +272,9 @@ footer a:hover{color:var(--ink)}
 .p3d-car .car-track>.p3d{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;min-width:0}
 @media(min-width:760px) and (max-width:1000px){.p3d-car .car-track>.p3d{flex-basis:calc((100% - 24px)/2)}}
 @media(max-width:759px){.p3d-car .car-track.p3d-grid{gap:14px}.p3d-car .car-track>.p3d{flex-basis:84%}}
+/* Celular: una tarjeta entera por vez, sin la siguiente cortada */
+@media(max-width:759px){.car-track{gap:0}.proj,.p3d-car .car-track>.p3d{flex-basis:100%}.p3d-car .car-track.p3d-grid{gap:0}
+.car-nav{display:block;width:38px;height:52px;font-size:28px;background:rgba(20,20,20,.55)}.carousel .car-nav[hidden]{display:none}}
 </style>
 </head>
 <body>
