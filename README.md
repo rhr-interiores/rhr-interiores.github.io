@@ -6,6 +6,7 @@ Sitio: **https://rhr-interiores.github.io/**
 |---|---|
 | Portada | `https://rhr-interiores.github.io/` |
 | Visor de la Cocina 3.0 | `https://rhr-interiores.github.io/cocina-3-0/` |
+| Cielo de Cojímar (página aparte, no enlazada desde la portada) | `https://rhr-interiores.github.io/cielo/` |
 
 ## Qué hay en esta carpeta
 
