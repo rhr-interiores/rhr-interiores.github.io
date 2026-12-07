@@ -1426,7 +1426,8 @@ let built=false,stars=null,segs=null,cons=null,snames=null,hits=[],need=false,la
 let hvFmt=null;try{hvFmt=new Intl.DateTimeFormat('en-US',{timeZone:'America/Havana',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){}
 const dstRule=utc=>{const y=new Date(utc).getUTCFullYear(),m8=new Date(Date.UTC(y,2,8)).getUTCDay(),n1=new Date(Date.UTC(y,10,1)).getUTCDay();const s=Date.UTC(y,2,8+(7-m8)%7,5),e=Date.UTC(y,10,1+(7-n1)%7,5);return utc>=s&&utc<e?-240:-300};
 const partsAt=utc=>{const p={};for(const x of hvFmt.formatToParts(new Date(utc)))p[x.type]=x.value;return p};
-const offAt=utc=>{if(hvFmt){try{const p=partsAt(utc);return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute)-utc)/6e4)}catch(e){}}return dstRule(utc)};
+// Cuba mantuvo el horario de verano (UTC-4) del 1 nov 2026 al 14 mar 2027; muchos celulares aún no lo saben.
+const offAt=utc=>{if(utc>=Date.UTC(2026,10,1,5)&&utc<Date.UTC(2027,2,14,5))return -240;return dstRule(utc)};
 const utcOf=(ds,min)=>{const [y,m,d]=ds.split('-').map(Number),loc=Date.UTC(y,m-1,d,0,min);let u=loc+3e5*60;u=loc-offAt(u)*6e4;return loc-offAt(u)*6e4};
 const cubaNow=()=>{const u=Date.now(),l=new Date(u+offAt(u)*6e4);return {date:`${l.getUTCFullYear()}-${pad(l.getUTCMonth()+1)}-${pad(l.getUTCDate())}`,min:l.getUTCHours()*60+l.getUTCMinutes()}};
 const DFMT=new Intl.DateTimeFormat('es-UY',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});

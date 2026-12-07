@@ -1,6 +1,6 @@
 // Guarda la página en el celular para que funcione sin internet.
 // Cambia VERSION cuando se publique una versión nueva de index.html.
-const VERSION = 'cielo-v1';
+const VERSION = 'cielo-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
