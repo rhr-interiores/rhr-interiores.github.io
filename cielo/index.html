@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 <div id="v-solar">
 <header class="band top">
   <h1>Sistema solar</h1>
-  <p>Toca un planeta o su nombre para viajar hasta él. Arrastra para girar la vista y pellizca, o usa la rueda, para acercarte. Al fondo, las 88 constelaciones en su lugar real del cielo.</p>
+  <p id="intro3d">Toca un planeta o su nombre para viajar hasta él. Arrastra para girar la vista y pellizca, o usa la rueda, para acercarte. Al fondo, las 88 constelaciones en su lugar real del cielo.</p>
 </header>
 <nav class="chips" id="chips" aria-label="Astros del sistema solar"></nav>
 
@@ -79,6 +79,11 @@ button{font:inherit;color:inherit}
 .date{position:absolute;left:16px;top:12px;font-size:13px;color:var(--mute);pointer-events:none;line-height:1.3}
 .date b{display:block;color:var(--ink);font-size:20px;font-weight:600}
 .err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--mute)}
+.no3d .fig{height:auto;min-height:0;background:var(--panel)}
+.no3d .err{position:static;padding:28px max(2vw,16px);font-size:17px;color:var(--ink);text-align:start;place-items:start}
+.no3d .bar,.no3d .date,.no3d .labs{display:none}
+@media(min-width:900px){.stage.no3d{grid-template-columns:minmax(0,1fr)}.no3d .info{border-left:0;border-top:1px solid var(--line)}.no3d .info>*{max-width:760px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px max(2vw,16px);border-top:1px solid var(--line)}
 .btn{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:#111523;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap}
 .btn:hover{background:#1a2033}
@@ -137,7 +142,7 @@ button{font:inherit;color:inherit}
 .lead{color:var(--mute);margin:0 0 20px;max-width:66ch}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th{font-weight:500;color:var(--mute);text-align:left;font-size:13px;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:500;color:var(--mute);text-align:left;font-size:13px;line-height:1.3;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:bottom;max-width:11em}
 td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
 .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td.b{width:84px}
@@ -150,7 +155,8 @@ td.b{width:84px}
  .stack thead{display:none}
  .stack tr{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:14px;padding-block:12px;border-bottom:1px solid var(--line)}
  .stack td{border:0;padding:2px 0;display:flex;justify-content:space-between;gap:12px;grid-column:2;text-align:right}
- .stack td::before{content:attr(data-l);color:var(--mute);text-align:left}
+ .stack td.n{white-space:normal}
+ .stack td::before{content:attr(data-l);color:var(--mute);text-align:left;flex:0 1 55%}
  .stack td.b{grid-column:1;grid-row:1/span 8;display:block;width:auto}
  .stack td.b::before,.stack td.t::before{content:none}
  .stack td.t{text-align:left}
@@ -158,7 +164,7 @@ td.b{width:84px}
 </style>
 <section class="band sec">
   <h2>Los planetas lado a lado</h2>
-  <p class="lead">Cada esfera está dibujada a escala real con las demás: Júpiter es once veces más ancho que la Tierra, y Plutón cabe varias veces dentro de nuestra Luna. Toca un nombre para verlo en 3D.</p>
+  <p class="lead">Cada esfera está dibujada a escala real con las demás: Júpiter es once veces más ancho que la Tierra, y Plutón cabe varias veces dentro de nuestra Luna. <span id="tblhint">Toca un nombre para verlo en 3D.</span></p>
   <div class="scroll"><table class="stack" id="tbl"></table></div>
 </section>
 
@@ -255,7 +261,7 @@ td.b{width:84px}
     <div><h2 id="skh">Noche cerrada</h2><p class="kind" id="skhs"></p></div>
     <p id="skht"></p>
     <p class="sel" id="sksel"></p>
-    <div class="moon"><canvas id="skmoon" width="128" height="128" style="width:64px;height:64px"></canvas><div><b id="skmn"></b><span id="skmt"></span></div></div>
+    <div class="moon"><canvas id="skmoon" width="128" height="128" style="width:64px;height:64px"></canvas><div><b id="skmn"></b><span class="sr">. </span><span id="skmt"></span></div></div>
     <h3>Planetas sobre el horizonte</h3>
     <ul class="pl" id="skpl"></ul>
     <h3>Constelaciones a la vista</h3>
@@ -1386,7 +1392,7 @@ function renderInfo(){
  const b=by[cur];
  $('sw').style.background=shade(b.c);
  $('nm').textContent=b.n;$('where').textContent=whereTxt(b.id,days);$('kind').textContent=b.k;$('desc').textContent=b.desc;
- const rows=[['Diámetro',`${nf(b.d)} km`],['Tamaño',sizeTxt(b)],[b.parent?'Distancia':'Distancia al Sol',distTxt(b)],[b.parent?'Vuelta a la Tierra':b.id==='sol'?'Vuelta a la galaxia':'Vuelta al Sol (año)',yearTxt(b)],['Rotación (día)',b.day],[b.id==='sol'?'Lo orbitan':'Lunas',b.moons],['Temperatura',b.temp],['La luz del Sol tarda',lightTxt(b)]];
+ const rows=[['Diámetro',`${nf(b.d)} km`],['Tamaño',sizeTxt(b)],[b.id==='sol'?'Ubicación':b.parent?'Distancia media a la Tierra':'Distancia media al Sol',distTxt(b)],[b.parent?'Vuelta a la Tierra':b.id==='sol'?'Vuelta a la galaxia':'Vuelta al Sol (año)',yearTxt(b)],['Tiempo de rotación',b.day],[b.id==='sol'?'Lo orbitan':'Lunas',b.moons],['Temperatura',b.temp],['Tiempo medio que tarda la luz en llegar',lightTxt(b)]];
  $('stats').innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
  $('fact').innerHTML=`<strong>Dato curioso.</strong> ${b.fact}`;
  for(const el of chips.children){const on=el.dataset.id===cur;el.setAttribute('aria-pressed',on);if(on)chips.scrollTo({left:el.offsetLeft-chips.clientWidth/2+el.offsetWidth/2,behavior:'smooth'});}
@@ -1397,9 +1403,9 @@ const step=k=>{const i=B.findIndex(b=>b.id===cur);select(B[(i+k+B.length)%B.leng
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 
 const list=B.filter(b=>b.a).sort((x,y)=>x.a-y.a);
-const H=['','Astro','Diámetro','Distancia al Sol','Año','Día','Lunas','Luz del Sol','Hoy se ve en'];
-$('tbl').innerHTML=`<thead><tr>${H.map((h,i)=>`<th class="${i>1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>${list.map(b=>{const px=Math.max(2,72*b.d/139820);const ring=b.ring===1?`box-shadow:0 0 0 ${px*.18}px rgba(0,0,0,0),0 0 0 ${px*.32}px color-mix(in srgb,${b.c} 45%,transparent)`:'';return `<tr><td class="b"><div class="ball"><i style="width:${px}px;height:${px}px;background:${shade(b.c)};${ring}"></i></div></td><td class="t"><button class="nm" type="button" data-id="${b.id}">${b.n}</button><span class="sub">${b.k}</span></td><td class="n" data-l="Diámetro">${nf(b.d)} km</td><td class="n" data-l="Distancia al Sol">${distTxt(b)}</td><td class="n" data-l="Año">${yearTxt(b)}</td><td class="n" data-l="Día">${b.day}</td><td class="n" data-l="Lunas">${b.moons}</td><td class="n" data-l="Luz del Sol">${lightTxt(b)}</td><td class="n" data-l="Hoy se ve en">${b.id==='tierra'?'—':where(b.id,today)||'—'}</td></tr>`}).join('')}</tbody>`;
-$('tbl').addEventListener('click',e=>{const t=e.target.closest('.nm');if(t){select(t.dataset.id);$('stage').scrollIntoView({behavior:'smooth',block:'start'})}});
+const H=['','Astro','Diámetro','Distancia media al Sol','Año','Tiempo de rotación','Lunas','Tiempo medio que tarda la luz en llegar','Hoy se ve en'];
+$('tbl').innerHTML=`<thead><tr>${H.map((h,i)=>`<th class="${i>1?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>${list.map(b=>{const px=Math.max(2,72*b.d/139820);const ring=b.ring===1?`box-shadow:0 0 0 ${px*.18}px rgba(0,0,0,0),0 0 0 ${px*.32}px color-mix(in srgb,${b.c} 45%,transparent)`:'';return `<tr><td class="b"><div class="ball"><i style="width:${px}px;height:${px}px;background:${shade(b.c)};${ring}"></i></div></td><td class="t"><button class="nm" type="button" data-id="${b.id}">${b.n}</button><span class="sr">, </span><span class="sub">${b.k}</span></td><td class="n" data-l="Diámetro">${nf(b.d)} km</td><td class="n" data-l="Distancia media al Sol">${distTxt(b)}</td><td class="n" data-l="Año">${yearTxt(b)}</td><td class="n" data-l="Tiempo de rotación">${b.day}</td><td class="n" data-l="Lunas">${b.moons}</td><td class="n" data-l="Tiempo medio que tarda la luz en llegar">${lightTxt(b)}</td><td class="n" data-l="Hoy se ve en">${b.id==='tierra'?'—':where(b.id,today)||'—'}</td></tr>`}).join('')}</tbody>`;
+$('tbl').addEventListener('click',e=>{const t=e.target.closest('.nm');if(t){select(t.dataset.id);($('stage').classList.contains('no3d')?document.querySelector('#stage .info'):$('stage')).scrollIntoView({behavior:'smooth',block:'start'})}});
 
 const trk=$('trk');
 const tier={jupiter:'up',saturno:'dn',urano:'up',neptuno:'dn',pluton:'up r'};
@@ -1538,9 +1544,9 @@ function panel(st){
  $('skmt').textContent=ma>0?`Está al ${dirN(azOf(st.moon))}, a ${Math.round(ma)}° de altura.`:'Ahora está bajo el horizonte.';
  const mc=$('skmoon').getContext('2d');mc.clearRect(0,0,128,128);moonDraw(mc,64,64,54,st.k,e<180?0:Math.PI);
  const vis=st.pl.map(o=>({...o,alt:altOf(o.v),az:azOf(o.v)})).filter(o=>o.alt>0).sort((x,y)=>y.alt-x.alt);
- $('skpl').innerHTML=vis.length?vis.map(o=>`<li><button type="button" data-p="${o.id}"><span class="dot" style="background:${by[o.id].c}"></span><span>${by[o.id].n}<small>al ${dirN(o.az)}, a ${Math.round(o.alt)}° · ${PHINT[o.id]}</small></span></button></li>`).join(''):'<li class="none">Ningún planeta sobre el horizonte a esta hora.</li>';
+ $('skpl').innerHTML=vis.length?vis.map(o=>`<li><button type="button" data-p="${o.id}" aria-label="${by[o.id].n}, al ${dirN(o.az)}, a ${Math.round(o.alt)}° de altura: ${PHINT[o.id]}"><span class="dot" style="background:${by[o.id].c}"></span><span>${by[o.id].n}<small>al ${dirN(o.az)}, a ${Math.round(o.alt)}° · ${PHINT[o.id]}</small></span></button></li>`).join(''):'<li class="none">Ningún planeta sobre el horizonte a esta hora.</li>';
  const up=cons.map(c=>{const v=loc(c.ra,c.dec,st.lst);return {c,alt:altOf(v),az:azOf(v)}}).filter(x=>x.alt>10).sort((x,y)=>y.alt-x.alt);
- const seen=new Set();$('skcc').innerHTML=up.filter(x=>!seen.has(x.c.name)&&seen.add(x.c.name)).map(x=>`<button type="button" data-c="${x.c.id}" aria-pressed="${x.c.id===sk.hl}">${x.c.name}<small>${x.alt>70?'arriba':dirN(x.az)}</small></button>`).join('');
+ const seen=new Set();$('skcc').innerHTML=up.filter(x=>!seen.has(x.c.name)&&seen.add(x.c.name)).map(x=>`<button type="button" data-c="${x.c.id}" aria-pressed="${x.c.id===sk.hl}" aria-label="${x.c.name}, ${x.alt>70?'casi sobre la cabeza':'hacia el '+dirN(x.az)}">${x.c.name}<small aria-hidden="true">${x.alt>70?'arriba':dirN(x.az)}</small></button>`).join('');
  if(sk.hl){const c=cons.find(c=>c.id===sk.hl),v=loc(c.ra,c.dec,st.lst),al=altOf(v);$('sksel').textContent=al>0?`${c.name}: al ${dirN(azOf(v))}, a ${Math.round(al)}° de altura.`:`${c.name} está bajo el horizonte a esta hora.`}else $('sksel').textContent=sk.sel;
 }
 const req=()=>{if(!need){need=true;requestAnimationFrame(frame)}};
@@ -1801,7 +1807,12 @@ try{
  onSelect(cur,false);
  loop();
 }catch(err){
- fig.insertAdjacentHTML('beforeend','<div class="err">Este navegador no pudo abrir el modelo 3D. Las fichas de abajo siguen funcionando.</div>');
+ const st=$('stage');st.classList.add('no3d');
+ for(const c of fig.querySelectorAll('canvas'))c.remove();
+ fig.removeAttribute('aria-label');
+ fig.insertAdjacentHTML('beforeend','<p class="err" role="status">El modelo 3D no está disponible en este navegador. Elegí un astro para ver su ficha.</p>');
+ $('intro3d').textContent='Elegí un astro para ver su ficha con sus datos principales. En la pestaña «Cielo de Cojímar» está el cielo tal como se ve desde La Habana.';
+ $('tblhint').textContent='Tocá un nombre para ver su ficha.';
 }
 }
 </script>
