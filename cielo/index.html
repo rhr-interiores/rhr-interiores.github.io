@@ -254,7 +254,7 @@ td.b{width:84px}
       <div class="seg" id="skdir" role="group" aria-label="Mirar hacia"><button type="button" data-k="mástil" data-az="6" aria-label="Mirar hacia el mástil, del lado del mar (norte)">Mástil</button><button type="button" data-k="cuartico" data-az="45" aria-label="Mirar hacia el cuartico de los tanques (noreste)">Cuartico</button><button type="button" data-k="tendedera" data-az="155" aria-label="Mirar hacia la tendedera (sur)">Tendedera</button><button type="button" data-k="mango" data-az="300" aria-label="Mirar hacia la mata de mango (noroeste)">Mango</button><button type="button" data-az="z">Todo el cielo</button></div>
       <button class="btn" id="sklin" aria-pressed="true">Figuras</button>
       <button class="btn" id="sknam" aria-pressed="true">Nombres</button>
-      <div class="seg" id="skland" role="group" aria-label="Cómo mostrar la azotea"><button type="button" data-l="modelo" aria-pressed="true" aria-label="Modelo 3D de la azotea">Modelo</button><button type="button" data-l="dibujo" aria-pressed="false">Dibujo</button><button type="button" data-l="foto" aria-pressed="false">Foto</button><button type="button" data-l="libre" aria-pressed="false" aria-label="Libre: horizonte abierto, sin la azotea">Libre</button></div>
+      <div class="seg" id="skland" role="group" aria-label="Cómo mostrar la azotea"><button type="button" data-l="modelo" aria-pressed="true" aria-label="Modelo 3D de la azotea">Modelo</button><button type="button" data-l="foto" aria-pressed="false">Foto</button><button type="button" data-l="libre" aria-pressed="false" aria-label="Libre: horizonte abierto, sin la azotea">Libre</button></div>
       <button class="btn" id="sksen" aria-pressed="false" hidden>Mover con el celular</button>
     </div>
   </div>
@@ -1444,91 +1444,13 @@ const moonEcl=d=>{const T=d/36525,s=x=>Math.sin(x*D2R);const l=218.32+481267.881
 const sil=a=>{if(a>=300||a<=60)return 0;const ramp=Math.min(1,(a-60)/6,(300-a)/6);const b=Math.floor(a/2.2),h=(((Math.sin(b*12.9898)*43758.5453)%1)+1)%1;return ramp*(.35+h*h*1.9)};
 // Azotea de Mateo en Cojímar: panorámica de 360° armada con su video (6 px por grado, de -40° a +36° de altura; el cielo es transparente)
 const PX=6,PAN={foto:{a0:-40,a1:36,w:2160,h:456,img:new Image(),data:null},modelo:{a0:-90,a1:90,w:2160,h:1080,img:new Image(),data:null}};
-// ---- Azotea de Mateo dibujada con líneas y volúmenes (metros; ojo a 1,6 m sobre el piso; x=este, y=norte, z=arriba) ----
-const EYE=1.6,FL=-EYE;
-const pt=(az,d,z)=>[d*Math.sin(az*D2R),d*Math.cos(az*D2R),z];
-const ROOF={e0:-5.5,e1:6,n0:-6.5,n1:7,h:.35};
-const BOXES=[
- {e0:3,e1:15,n0:7.6,n1:13,z0:-7,z1:-.6,c:'#cfc8b9'},                   // casa vecina; el cuartico está en su azotea
- {e0:6.8,e1:11.6,n0:7.8,n1:10.6,z0:-.6,z1:2.2,c:'#ece4d0',door:1},     // cuartico
- {e0:21,e1:29,n0:5,n1:13,z0:-6,z1:1.4,c:'#d9cfbf'},                   // casas del noreste-este
- {e0:20,e1:27,n0:-5,n1:3,z0:-6,z1:2.4,c:'#cfc6b8'},
- {e0:14,e1:21,n0:-17,n1:-10,z0:-6,z1:.9,c:'#d6d0c4'}
-];
-const TANKS=[{c:[7.5,8.2],r:.45,z0:-.6,z1:.55},{c:[8.6,7.95],r:.45,z0:-.6,z1:.55}];
-const TREES=[ // [az, distancia, altura del centro, radio, color]
- {s:[[275,9,3.5,4.5],[296,8,4,5],[318,8.5,3.5,4.5],[338,10,3,3.8],[258,10,3,3.8]],trunk:[300,8,-5,2.5],c:'#2e6b2a'},   // mata de mango
- {s:[[200,13,2,4],[218,12,2.5,4.5],[238,13,2,4]],trunk:[218,12,-5,0],c:'#3c7a33'},                                   // árboles del fondo
- {s:[[180,9,2,3.5]],trunk:[180,9,-5,0],c:'#3a7431'},
- {s:[[130,11,1.5,3.5],[148,10,2,3.5]],trunk:[140,10.5,-5,0],c:'#3f7c34'},
- {s:[[350,12,1.8,3]],trunk:[350,12,-5,0],c:'#3c7633'},
- {s:[[22,14,1.8,3.2]],trunk:[22,14,-5,0],c:'#3a7532'}
-];
-const MAST=pt(6,5,0),TEND=pt(160,6,0);
-const POLES=[{b:[MAST[0],MAST[1],FL],t:[MAST[0],MAST[1],1.2],r:.06,c:'#8a5a35',bar:[[MAST[0],MAST[1],1.15],[MAST[0]+1.2,MAST[1],1.15]],disc:.38},
- {b:[TEND[0],TEND[1],FL],t:[TEND[0],TEND[1],2.4],r:.07,c:'#8a5a35',bar:[[TEND[0]-.75,TEND[1],2.35],[TEND[0]+.75,TEND[1],2.35]],disc:.3}];
-const LINE=[pt(97,4.8,1.3),[TEND[0]+.75,TEND[1],2.3]];
-const CLOTHES=[];
-const PALM={b:pt(75,18,-5),t:pt(75,18,4.5)};
-const TSPH=[];for(const t of TREES)for(const q of t.s){const c=pt(q[0],q[1],q[2]);TSPH.push({c,r:q[3],cc:c[0]**2+c[1]**2+c[2]**2,r2:(q[3]*.95)**2})}
-const angOf=p=>[((Math.atan2(p[0],p[1])/D2R)+360)%360,Math.atan2(p[2],Math.hypot(p[0],p[1]))/D2R];
-const BOXA=BOXES.slice(1).map(b=>{const cs=[[b.e0,b.n0],[b.e1,b.n0],[b.e1,b.n1],[b.e0,b.n1]].map(([e,n])=>angOf([e,n,b.z1]));const az=cs.map(c=>c[0]);return {a0:Math.min(...az),a1:Math.max(...az),top:Math.max(...cs.map(c=>c[1])),bot:-90}});
-const occluded=(az,alt)=>{const ca=Math.cos(alt*D2R),d=[ca*Math.sin(az*D2R),ca*Math.cos(az*D2R),Math.sin(alt*D2R)];for(const s of TSPH){const t=d[0]*s.c[0]+d[1]*s.c[1]+d[2]*s.c[2];if(t>0&&s.cc-t*t<s.r2)return true}for(const b of BOXA)if(alt<b.top&&az>=b.a0&&az<=b.a1)return true;return false};
-const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
-function drawModel(P,night,S,W,H){
- const NB=[9,13,28],col=(h,k)=>{const c=hx(h);return `rgb(${c.map((v,i)=>Math.round(Math.min(255,v*k)*(1-.8*night)+NB[i]*.8*night))})`};
- const Q=p=>{const l=Math.hypot(p[0],p[1],p[2]);return P(p[0]/l,p[1]/l,p[2]/l,.02)};
- const poly=(ps,fill,stroke,lw)=>{const q=ps.map(Q);if(q.some(v=>!v))return false;cx.beginPath();cx.moveTo(q[0][0],q[0][1]);for(let i=1;i<q.length;i++)cx.lineTo(q[i][0],q[i][1]);cx.closePath();if(fill){cx.fillStyle=fill;cx.fill()}if(stroke){cx.strokeStyle=stroke;cx.lineWidth=lw||1;cx.stroke()}return true};
- const line=(a,b,c,w,n=10)=>{cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();let pen=false;for(let i=0;i<=n;i++){const t=i/n,p=Q([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]);if(p){pen?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]);pen=true}else pen=false}cx.stroke()};
- const edge=`rgba(40,40,40,${(.55-.25*night).toFixed(2)})`;
- cx.lineJoin='round';cx.lineCap='round';
- // piso de la azotea con su cuadrícula
- const R=ROOF;
- for(let e=R.e0;e<R.e1;e+=1)for(let n=R.n0;n<R.n1;n+=1){const e1=Math.min(R.e1,e+1),n1=Math.min(R.n1,n+1);poly([[e,n,FL],[e1,n,FL],[e1,n1,FL],[e,n1,FL]],col('#b9b8b2',1-.04*(((e-R.e0)+(n-R.n0))%2)),`rgba(90,90,90,${(.35-.15*night).toFixed(2)})`,.8)}
- // pretil
- const ring=[[R.e0,R.n0],[R.e1,R.n0],[R.e1,R.n1],[R.e0,R.n1],[R.e0,R.n0]];
- for(let k=0;k<4;k++){const [a,b]=[ring[k],ring[k+1]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.ceil(L);for(let i=0;i<m;i++){const t0=i/m,t1=(i+1)/m,p0=[a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0],p1=[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1];poly([[p0[0],p0[1],FL],[p1[0],p1[1],FL],[p1[0],p1[1],FL+R.h],[p0[0],p0[1],FL+R.h]],col('#dedbd2',k%2?.92:1.04),edge,1)}}
- // el resto, de lo más lejano a lo más cercano
- const items=[];
- for(const b of BOXES){const c=[(b.e0+b.e1)/2,(b.n0+b.n1)/2,(b.z0+b.z1)/2];items.push({d:Math.hypot(...c),f:()=>box(b)})}
- for(const t of TANKS)items.push({d:Math.hypot(t.c[0],t.c[1]),f:()=>tank(t)});
- for(const t of TREES)items.push({d:Math.min(...t.s.map(q=>q[1]))+.5,f:()=>tree(t)});
- items.push({d:18,f:palm});
- for(const p of POLES)items.push({d:Math.hypot(p.b[0],p.b[1]),f:()=>pole(p)});
- items.push({d:4.5,f:clothes});
- items.sort((a,b)=>b.d-a.d).forEach(i=>i.f());
- function box(b){
-  const F=[[[b.e0,b.n0,b.z1],[b.e1,b.n0,b.z1],[b.e1,b.n1,b.z1],[b.e0,b.n1,b.z1],[0,0,1],1.12],
-   [[[b.e0,b.n0,b.z0],[b.e1,b.n0,b.z0],[b.e1,b.n0,b.z1],[b.e0,b.n0,b.z1]],[0,-1,0],1],
-   [[[b.e1,b.n0,b.z0],[b.e1,b.n1,b.z0],[b.e1,b.n1,b.z1],[b.e1,b.n0,b.z1]],[1,0,0],.9],
-   [[[b.e0,b.n1,b.z0],[b.e1,b.n1,b.z0],[b.e1,b.n1,b.z1],[b.e0,b.n1,b.z1]],[0,1,0],.82],
-   [[[b.e0,b.n0,b.z0],[b.e0,b.n1,b.z0],[b.e0,b.n1,b.z1],[b.e0,b.n0,b.z1]],[-1,0,0],.86]];
-  F[0]=[F[0].slice(0,4),F[0][4],F[0][5]];
-  for(const [ps,nv,k] of F){const c=ps.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4,s[2]+p[2]/4],[0,0,0]);if(nv[0]*c[0]+nv[1]*c[1]+nv[2]*c[2]>=0)continue;poly(ps,col(b.c,k),edge,1.1)}
-  if(b.door){poly([[b.e0,8.4,b.z0],[b.e0,9.3,b.z0],[b.e0,9.3,b.z0+2],[b.e0,8.4,b.z0+2]],col('#7a5232',1),edge,1);poly([[8.6,b.n0,.5],[9.8,b.n0,.5],[9.8,b.n0,1.4],[8.6,b.n0,1.4]],col('#5f7f9a',1),edge,1)}
- }
- function tank(t){const N=12,ps=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2;ps.push([t.c[0]+Math.cos(a)*t.r,t.c[1]+Math.sin(a)*t.r])}
-  for(let i=0;i<N;i++){const a=ps[i],b=ps[(i+1)%N],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,nx=mx-t.c[0],ny=my-t.c[1];if(nx*mx+ny*my>=0)continue;poly([[a[0],a[1],t.z0],[b[0],b[1],t.z0],[b[0],b[1],t.z1],[a[0],a[1],t.z1]],col('#2366c8',.75+.35*Math.max(0,-nx/t.r)),null)}
-  poly(ps.map(p=>[p[0],p[1],t.z1]),col('#3a7be0',1.1),edge,1)}
- function pole(p){const d=Math.hypot(p.b[0],p.b[1]);
-  if(p.disc){const N=14,top=[];for(let i=0;i<N;i++){const a=i/N*Math.PI*2;top.push([p.b[0]+Math.cos(a)*p.disc,p.b[1]+Math.sin(a)*p.disc,FL+.14])}poly(top,col('#cfcac0',1.05),edge,1)}
-  line(p.b,p.t,col(p.c,1),Math.max(2,2*p.r/d*S*1.6),6);line(p.bar[0],p.bar[1],col(p.c,.9),Math.max(1.6,1.6*p.r/d*S*1.6),6)}
- function tree(t){const tr=t.trunk,b=pt(tr[0],tr[1],Math.max(tr[2],FL+.35)),u=pt(tr[0],tr[1],tr[3]);line(b,u,col('#6b4f35',1),Math.max(2,2*.35/tr[1]*S*1.4),8);
-  for(const q of t.s){const c=pt(q[0],q[1],q[2]),pc=Q(c);if(!pc)continue;const pr=Q([c[0],c[1],c[2]+q[3]]);if(!pr)continue;const r=Math.hypot(pr[0]-pc[0],pr[1]-pc[1]);
-   const blobs=[[0,0,.82]];for(let i=0;i<7;i++){const a=i/7*Math.PI*2+q[0];blobs.push([Math.cos(a)*.5,Math.sin(a)*.42-.05,.5])}
-   for(const [ox,oy,rs] of blobs){const x=pc[0]+ox*r,y=pc[1]+oy*r,rr=rs*r;const g=cx.createRadialGradient(x-rr*.35,y-rr*.4,rr*.1,x,y,rr);g.addColorStop(0,col(t.c,1.35));g.addColorStop(1,col(t.c,.72));cx.fillStyle=g;cx.beginPath();cx.arc(x,y,rr,0,7);cx.fill();cx.strokeStyle=`rgba(20,45,20,${(.35-.15*night).toFixed(2)})`;cx.lineWidth=1;cx.stroke()}}}
- function palm(){line(PALM.b,PALM.t,col('#8a7458',1),2.2,8);const t=PALM.t;for(let i=0;i<7;i++){const a=i/7*Math.PI*2,e=[t[0]+Math.cos(a)*2.4,t[1]+Math.sin(a)*2.4,t[2]-1.2],m=[t[0]+Math.cos(a)*1.3,t[1]+Math.sin(a)*1.3,t[2]+.3];const p0=Q(t),p1=Q(m),p2=Q(e);if(!p0||!p1||!p2)continue;cx.strokeStyle=col('#3f7c34',1);cx.lineWidth=2.4;cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.quadraticCurveTo(p1[0],p1[1],p2[0],p2[1]);cx.stroke()}}
- function clothes(){const [a,b]=LINE;line(a,b,`rgba(${night>.5?'170,170,170':'60,60,60'},.8)`,1.3,24);
-  for(const c of CLOTHES){const p=[a[0]+(b[0]-a[0])*c.t,a[1]+(b[1]-a[1])*c.t,a[2]+(b[2]-a[2])*c.t],dx=(b[0]-a[0]),dy=(b[1]-a[1]),L=Math.hypot(dx,dy),ux=dx/L*c.w/2,uy=dy/L*c.w/2;
-   poly([[p[0]-ux,p[1]-uy,p[2]],[p[0]+ux,p[1]+uy,p[2]],[p[0]+ux,p[1]+uy,p[2]-c.h],[p[0]-ux,p[1]-uy,p[2]-c.h*.9]],col(c.c,1),edge,1)}}
-}
 const LM=[{n:'Mástil (hacia el mar)',de:'del mástil',k:'mástil',az:6,alt:16,s:[345,22]},{n:'Cuartico de los tanques',de:'del cuartico',k:'cuartico',az:45,alt:15,s:[22,80]},{n:'Tendedera',de:'de la tendedera',k:'tendedera',az:160,alt:27,s:[80,190]},{n:'Árboles del fondo',de:'de los árboles del fondo',k:'árboles',az:212,alt:25,s:[190,250]},{n:'Mata de mango',de:'de la mata de mango',k:'mango',az:300,alt:34,s:[250,345]}];
 const LM_MOD=[{n:'Mástil (hacia el mar)',de:'del mástil',k:'mástil',az:6,alt:17,s:[340,30]},{n:'Cuartico de los tanques',de:'del cuartico',k:'cuartico',az:78,alt:15,s:[30,150]},{n:'Tendedera',de:'de la tendedera',k:'tendedera',az:174,alt:17,s:[150,200]},{n:'Árboles del fondo',de:'de los árboles del fondo',k:'árboles',az:245,alt:20,s:[200,268]},{n:'Mata de mango',de:'de la mata de mango',k:'mango',az:302,alt:31,s:[268,340]}];
 const LMc=()=>sk.land==='modelo'?LM_MOD:LM;
 const landA=(az,alt,p)=>{if(alt<p.a0)return 255;if(alt>p.a1||!p.data)return 0;const x=Math.round((((az%360)+360)%360)*PX)%p.w,y=Math.min(p.h-1,Math.max(0,Math.round((p.a1-alt)*PX)));return p.data[(y*p.w+x)*4+3]};
 const lmAt=a=>{a=((a%360)+360)%360;const L=LMc();return L.find(l=>l.s[0]<l.s[1]?a>=l.s[0]&&a<l.s[1]:a>=l.s[0]||a<l.s[1])||L[0]};
 const silNow=a=>sk.azotea?0:sil(a);
-const above=v=>{const al=Math.asin(Math.max(-1,Math.min(1,v[2])))/D2R,az=azOf(v);const pn=PAN[sk.land];return al>.3&&(pn&&pn.data?landA(az,al,pn)<110:sk.azotea?!occluded(az,al):al>sil(az)+.5)};
+const above=v=>{const al=Math.asin(Math.max(-1,Math.min(1,v[2])))/D2R,az=azOf(v);const pn=PAN[sk.land];return al>.3&&(pn&&pn.data?landA(az,al,pn)<110:sk.azotea?true:al>sil(az)+.5)};
 const place=(az,alt,vis)=>{if(alt>=70)return 'casi encima de tu cabeza';const L=lmAt(az);if(!vis)return `detrás ${L.de}`;return `${alt<20?'bajito':alt<45?'a media altura':'alto'}, arriba ${L.de}`};
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -1566,7 +1488,7 @@ function draw(){
  const P=(e,n,up,lim)=>{const z=e*f[0]+n*f[1]+up*f[2];if(z<lim)return null;const k=2/(1+z)*S;return [X0+k*(e*r[0]+n*r[1]),Y0-k*(e*u[0]+n*u[1]+up*u[2])]};
  const night=st.sunAlt>0?0:Math.min(1,-st.sunAlt/18),sa=.1+.9*night**1.3;
  const day=Math.max(0,Math.min(1,(st.sunAlt+6)/16));
- cx.fillStyle=sk.land==='foto'||sk.land==='modelo'?`rgb(${mix([20,21,24],[112,114,118],day)})`:sk.land==='dibujo'?`rgb(${mix([14,18,16],[78,92,74],day)})`:`rgb(${mix([12,17,14],[44,58,42],day)})`;cx.fillRect(0,0,W,H);
+ cx.fillStyle=sk.land==='foto'||sk.land==='modelo'?`rgb(${mix([20,21,24],[112,114,118],day)})`:`rgb(${mix([12,17,14],[44,58,42],day)})`;cx.fillRect(0,0,W,H);
  const sea=new Path2D();let on=false;
  for(let a=-60;a<=60;a+=2){const A=a*D2R,p=P(Math.sin(A),Math.cos(A),0,-.999);if(p){on?sea.lineTo(p[0],p[1]):sea.moveTo(p[0],p[1]);on=true}}
  for(let a=60;a>=-60;a-=2){const A=a*D2R,h=-7*D2R*Math.min(1,(60-Math.abs(a))/18),p=P(Math.cos(h)*Math.sin(A),Math.cos(h)*Math.cos(A),Math.sin(h),-.999);if(p&&on)sea.lineTo(p[0],p[1])}
@@ -1609,7 +1531,7 @@ function draw(){
   lg.setTransform(1,0,0,1,0,0);lg.globalCompositeOperation='source-atop';lg.fillStyle=`rgba(6,10,26,${(.1+.52*night).toFixed(2)})`;lg.fillRect(0,0,LC.width,LC.height);lg.globalCompositeOperation='source-over';
   cx.save();cx.setTransform(1,0,0,1,0,0);cx.drawImage(LC,0,0);cx.restore();
  }
- else if(sk.land==='dibujo')drawModel(P,night,S,W,H);
+
  cx.textAlign='center';cx.textBaseline='middle';
  const domeV=sk.alt>80&&sk.fov>150;
  if(!sk.azotea){const sl=new Path2D();let pen=false;for(let a=-62;a<=62;a++){const A=a*D2R,p=P(Math.sin(A),Math.cos(A),0,-.999);if(p&&Math.abs(p[0])<1e5&&Math.abs(p[1])<1e5){pen?sl.lineTo(p[0],p[1]):sl.moveTo(p[0],p[1]);pen=true}else pen=false}
@@ -1712,7 +1634,7 @@ function skyInit(){
  if('DeviceOrientationEvent' in window&&matchMedia('(pointer: coarse)').matches)$('sksen').hidden=false;
  const setLand=v=>{sk.land=v;for(const b of $('skland').children)b.setAttribute('aria-pressed',b.dataset.l===v);try{localStorage.setItem('cielo-azotea',v)}catch(e){}changed()};
  $('skland').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLand(b.dataset.l)});
- try{const v=localStorage.getItem('cielo-azotea');if(v==='modelo'||v==='foto'||v==='dibujo'||v==='libre')setLand(v)}catch(e){}
+ try{const v=localStorage.getItem('cielo-azotea');if(v==='modelo'||v==='foto'||v==='libre')setLand(v)}catch(e){}
  $('sksen').onclick=()=>{sk.sensor?stopSensor():startSensor()};$('skx').onclick=()=>stopSensor();
  const tg=(id,k)=>{const b=$(id);b.onclick=()=>{sk[k]=!sk[k];b.setAttribute('aria-pressed',sk[k]);req()}};tg('sklin','lines');tg('sknam','names');
  $('skcc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=cons.find(c=>c.id===b.dataset.c);sk.hl=c.id;const st=state(),v=loc(c.ra,c.dec,st.lst);aim(azOf(v),Math.min(75,Math.max(20,altOf(v))),Math.min(sk.fov,100));panelDirty=true});
