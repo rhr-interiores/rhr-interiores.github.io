@@ -407,6 +407,30 @@ button{font:inherit;color:inherit}
 
   /* ---------- carga del modelo ---------- */
   var ld = $("ldmsg"), got = 0;
+  var L = $("loading");
+  function alternative() {
+    if (L.classList.contains("done") || L.querySelector("video")) return;
+    RHRTrack("vista alternativa cocina");
+    L.style.cssText = "overflow:auto;z-index:1000;padding:20px;background:#faf8f6;color:#202020";
+    L.innerHTML = '<div class="box" style="max-width:640px"><strong>Cocina en U · RHR</strong><video controls playsinline muted preload="none" style="width:100%;max-height:52vh;object-fit:contain" poster="../img/cocina-3-0-1080.jpg" src="../img/cocina-en-u-clip.mp4"></video><p>El visor 3D no pudo iniciarse. Podés ver el recorrido en video o volver a intentarlo.</p><a style="padding:14px 20px;color:#171717;background:#fa6b22" id="altWa" target="_blank" rel="noopener">Consultar por una cocina</a><a style="color:inherit;padding:8px" href="./">Reintentar</a><a style="color:inherit;padding:8px" href="../#propuestas-3d">Volver a proyectos</a></div>';
+    $("altWa").href = waLink(waText);
+    $("altWa").onclick = function(){RHRTrack("whatsapp vista alternativa");};
+  }
+  var probe = document.createElement("canvas");
+  try {
+    if (!probe.getContext("webgl2")) return alternative();
+  } catch (err) { return alternative(); }
+  window.addEventListener("error", function (event) {
+    if (/visor\.js/.test(event.filename || "") || /webgl/i.test(event.message || "")) alternative();
+  });
+  setTimeout(function(){
+    if (!L.classList.contains("done") && !L.querySelector("video")) {
+      var button = document.createElement("button");
+      button.textContent = "Ver video mientras carga";
+      button.onclick = alternative;
+      L.querySelector(".box").appendChild(button);
+    }
+  }, 15000);
   function bump(n) { got += n; if (ld) ld.textContent = "Descargando el modelo 3D… " + Math.min(99, Math.round(got * 100 / TOTAL)) + " %"; }
   function grab(url) {
     return fetch(url + "?v=" + VER).then(function (r) {
@@ -423,7 +447,7 @@ button{font:inherit;color:inherit}
   }
   function tag(id, type, text) { var s = document.createElement("script"); s.id = id; s.type = type; s.text = text; document.body.appendChild(s); }
   function fail(e) {
-    console.error(e); RHRTrack("error de carga");
+    console.error(e); RHRTrack("error de carga"); alternative();
     if (ld) ld.innerHTML = '<span id="err">No se pudo descargar el modelo 3D. Revisá la conexión y recargá la página.</span>';
   }
   Promise.all([grab("data/glb.txt"), grab("data/tex.json"), grab("data/antes.json").catch(function () { return null; })])
@@ -434,7 +458,6 @@ button{font:inherit;color:inherit}
       var v = document.createElement("script"); v.src = "visor.js?v=" + VER; v.onerror = fail;
       document.body.appendChild(v);
     }).catch(fail);
-  var L = $("loading");
   new MutationObserver(function (m, o) {
     if (L.classList.contains("done")) { o.disconnect(); RHRTrack("modelo cargado"); $("cta").hidden = false; }
   }).observe(L, { attributes: true, attributeFilter: ["class"] });
