@@ -12,8 +12,62 @@ window.RHR_CONFIG = {
   whatsapp: "59896071856"
 };
 
+// Preferencia local por navegador. Solo el enlace de equipo muestra el panel.
+(function () {
+  const key = 'rhr.excluirGA4';
+  const flag = 'ga-disable-G-F2GNEEYPV1';
+  const panel = new URLSearchParams(location.search).get('rhr') === 'equipo';
+  let excluded = false;
+  try { excluded = localStorage.getItem(key) === '1'; } catch (_) {}
+  if (excluded || panel) window[flag] = true;
+  window.addEventListener('storage', e => {
+    if (e.key === key && e.newValue === '1') window[flag] = true;
+  });
+  if (!panel) return;
+  document.addEventListener('DOMContentLoaded', () => {
+    const dialog = document.createElement('dialog');
+    dialog.style.cssText = 'display:block;position:fixed;inset:0;margin:auto;width:min(90vw,420px);height:fit-content;max-height:90vh;overflow:auto;box-sizing:border-box;padding:28px;border:0;border-radius:16px;background:#faf8f4;color:#242924;font:16px/1.5 system-ui;text-align:left;box-shadow:0 10px 60px #0003';
+    dialog.setAttribute('aria-label','Visitas del equipo de RHR');
+    const title = document.createElement('strong');
+    title.textContent = 'RHR · Visitas del equipo';
+    const status = document.createElement('p');
+    status.style.cssText = 'margin:16px 0;color:inherit;font:inherit';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.style.cssText = 'background:#263e36;color:white;border:0;border-radius:8px;width:100%;padding:14px;font:inherit;cursor:pointer';
+    const back = document.createElement('a');
+    back.href = '/';
+    back.textContent = 'Ir al sitio';
+    back.style.cssText = 'display:block;text-align:center;margin-top:16px;text-decoration:underline;color:inherit';
+    function update() {
+      status.textContent = excluded
+        ? 'Google Analytics ya no cuenta las visitas de este navegador. Recargá las otras pestañas de RHR que tengas abiertas.'
+        : 'Google Analytics puede contar las visitas de este navegador. Podés excluirlas en este sitio aunque cambies de red.';
+      button.textContent = excluded ? 'Volver a contar mis visitas' : 'Excluir mis visitas';
+    }
+    button.onclick = () => {
+      try {
+        if (excluded) localStorage.removeItem(key);
+        else localStorage.setItem(key, '1');
+        if ((localStorage.getItem(key) === '1') === excluded) throw Error();
+        excluded = !excluded;
+        update();
+        back.focus();
+      } catch (_) {
+        status.textContent = 'No se guardó el cambio. Permití el almacenamiento del sitio y volvé a intentarlo.';
+      }
+    };
+    update();
+    dialog.append(title,status,button,back);
+    document.body.appendChild(dialog);
+    dialog.addEventListener('close', () => dialog.remove());
+    dialog.showModal();
+  }, {once:true});
+})();
+
 // Etiqueta de Google compartida por la portada y los visores 3D.
 (function () {
+  if (window['ga-disable-G-F2GNEEYPV1']) return;
   const src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TQLHKSXP';
   if (document.querySelector('script[src="' + src + '"]')) return;
 
@@ -29,6 +83,7 @@ window.RHR_CONFIG = {
 
 // Eventos de RHR. Solo categorías predefinidas, sin datos de contacto.
 document.addEventListener('DOMContentLoaded', function () {
+  if (window['ga-disable-G-F2GNEEYPV1']) return;
   const project = location.pathname.split('/')[1];
   const page = ['cocina-3-0','escritorio-biblioteca','escritorio-home-office'].includes(project) ? project : 'portada';
   const byId = id => document.getElementById(id);
