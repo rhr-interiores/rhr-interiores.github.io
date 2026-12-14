@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Escritorio con biblioteca · Visor 3D · RHR Arquitectura e Interiores</title>
+<link rel="canonical" href="https://rhrinteriores.com/escritorio-biblioteca/">
+
 <meta name="description" content="Recorré en 3D un escritorio a medida con biblioteca y cajonera: abrí puertas y cajones y miralo desde todos los ángulos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RHR Arquitectura e Interiores">
 <meta property="og:title" content="Escritorio con biblioteca · Visor 3D interactivo">
 <meta property="og:description" content="Recorré en 3D un escritorio a medida con biblioteca y cajonera: abrí puertas y cajones y miralo desde todos los ángulos.">
-<meta property="og:url" content="https://rhr-interiores.github.io/escritorio-biblioteca/">
-<meta property="og:image" content="https://rhr-interiores.github.io/escritorio-biblioteca/og.jpg">
+<meta property="og:url" content="https://rhrinteriores.com/escritorio-biblioteca/">
+<meta property="og:image" content="https://rhrinteriores.com/escritorio-biblioteca/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_UY">
@@ -1988,7 +1990,7 @@ $('b-export').onclick=()=>{
   c.fillStyle='rgba(251,250,247,.95)';c.fillRect(0,out.height-76*ratio,out.width,76*ratio);
   c.fillStyle='#1d1f22';c.font=`bold ${16*ratio}px sans-serif`;c.fillText('RHR · Escritorio con biblioteca',pad,out.height-45*ratio);
   c.font=`${11*ratio}px sans-serif`;c.fillText('2300 × 900 × 2090 mm · Altura de tapa: 750 mm',pad,out.height-26*ratio);
-  c.font=`${9*ratio}px sans-serif`;c.fillText('rhr-interiores.github.io',pad,out.height-10*ratio);
+  c.font=`${9*ratio}px sans-serif`;c.fillText('rhrinteriores.com',pad,out.height-10*ratio);
   out.toBlob(blob=>{if(!blob){toast('No se pudo generar la imagen');return;}const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='RHR_Escritorio_'+activeView+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),15000);toast('Imagen PNG preparada');},'image/png');
  }catch(e){toast('No se pudo exportar la imagen');}
  finally{scene.background=oldBackground;renderer.render(scene,camera);}
