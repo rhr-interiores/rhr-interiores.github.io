@@ -1,12 +1,12 @@
 # RHR Arquitectura e Interiores · web de proyectos
 
-Sitio: **https://rhr-interiores.github.io/**
+Sitio: **https://rhrinteriores.com/**
 
 | Parte | Dirección |
 |---|---|
-| Portada | `https://rhr-interiores.github.io/` |
-| Visor de la Cocina 3.0 | `https://rhr-interiores.github.io/cocina-3-0/` |
-| Cielo de Cojímar (página aparte, no enlazada desde la portada) | `https://rhr-interiores.github.io/cielo/` |
+| Portada | `https://rhrinteriores.com/` |
+| Visor de la Cocina 3.0 | `https://rhrinteriores.com/cocina-3-0/` |
+| Cielo de Cojímar (página aparte, no enlazada desde la portada) | `https://rhrinteriores.com/cielo/` |
 
 ## Qué hay en esta carpeta
 
@@ -36,7 +36,7 @@ Sitio: **https://rhr-interiores.github.io/**
    - Branch `main` · `/ (root)`
 
    Si no está así, elegilo y tocá **Save**.
-7. En 1 o 2 minutos el sitio queda publicado en `https://rhr-interiores.github.io/`.
+7. En 1 o 2 minutos el sitio queda publicado en `https://rhrinteriores.com/`.
 
 ## 2 · Estadísticas de visitas (GoatCounter, gratis)
 
@@ -73,9 +73,9 @@ Sitio: **https://rhr-interiores.github.io/**
 
 | Dónde | Link |
 |---|---|
-| Bio de Instagram | `https://rhr-interiores.github.io/?ref=instagram` |
-| LinkedIn | `https://rhr-interiores.github.io/?ref=linkedin` |
-| Un cliente puntual (directo al visor) | `https://rhr-interiores.github.io/cocina-3-0/?c=nombre` |
+| Bio de Instagram | `https://rhrinteriores.com/?ref=instagram` |
+| LinkedIn | `https://rhrinteriores.com/?ref=linkedin` |
+| Un cliente puntual (directo al visor) | `https://rhrinteriores.com/cocina-3-0/?c=nombre` |
 
 > Las estadísticas son **anónimas**: no usan cookies ni guardan datos personales. Dicen *cuántos* y *qué hicieron*, no *quiénes*. Los nombres te llegan solo por WhatsApp o por el formulario. Algunos bloqueadores de anuncios frenan el contador, así que tomá los números como un mínimo.
 
