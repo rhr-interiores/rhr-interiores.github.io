@@ -93,7 +93,15 @@ canvas.onpointercancel=e=>{tap=null;pts.delete(e.pointerId)};
 canvas.onpointerup=e=>{
  if(tap){const box=canvas.getBoundingClientRect(),px=new Uint8Array(4);
  draw(true);gl.readPixels(Math.floor((e.clientX-box.left)*canvas.width/box.width),canvas.height-1-Math.floor((e.clientY-box.top)*canvas.height/box.height),1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
- const id=Math.round(px[0]*8/255);if(px[1]===0&&id>0&&id<=6)toggle(id);draw()}
+ const id=Math.round(px[0]*8/255);if(px[1]===0&&id>0&&id<=6){
+   toggle(id);
+   try {
+     window.gtag?.('event','interaccion_cajon_3d',{
+       send_to:'G-F2GNEEYPV1', proyecto:'escritorio-home-office', detalle:'toque_directo'
+     });
+   } catch (_) { /* El visor funciona aunque se bloquee Analytics. */ }
+ }
+ draw()}
  tap=null;pts.delete(e.pointerId)};
  const drawerMenu=document.querySelector('#drawers');drawerMenu.onchange=()=>{toggle(Number(drawerMenu.value));drawerMenu.selectedIndex=0};canvas.addEventListener('wheel',e=>{e.preventDefault();magnify(Math.exp(-.001*e.deltaY))},{passive:false});
 new ResizeObserver(()=>draw()).observe(canvas);draw();document.querySelector('#status').hidden=true;
