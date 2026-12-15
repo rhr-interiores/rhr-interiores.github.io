@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="preload" as="image" href="img/portada-rhr.webp" media="(min-width:760px)">
 <script src="config.js?v=r18-2"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "RHR Arquitectura e Interiores", "description": "Diseñamos, fabricamos e instalamos cocinas y muebles a medida en Montevideo. Recorré tu proyecto en 3D desde el celular. Pedí un estimado sin costo.", "url": "https://rhrinteriores.com/", "image": "https://rhrinteriores.com/og.jpg", "telephone": "+598 96 071 856", "areaServed": ["Montevideo", "Punta del Este"], "address": {"@type": "PostalAddress", "addressLocality": "Montevideo", "addressCountry": "UY"}, "sameAs": ["https://www.instagram.com/rhr_arquitectura_interiores/"]}</script>
@@ -305,6 +305,19 @@ body:has(.nav.is-open) .mobile-contact.btn:not([hidden]){display:none!important}
 .hero .hero-txt{width:100%}
 }
 @media(max-height:550px){.hero{min-height:530px}}
+
+/* Tipografía: títulos en Archivo mayúscula, textos y botones en Manrope */
+:root{--f-display:"Archivo","Helvetica Neue",Arial,sans-serif;--f-body:"Manrope","Helvetica Neue",Arial,sans-serif}
+html body{font-family:var(--f-body)}
+html body :is(h2,h3,p,li,summary,label,input,textarea,select,button,.btn,.badge,.lbl,.proj-name,.text-link,.hero-link,.service-tag,.photo-bar,figcaption){font-family:var(--f-body)}
+html body h3{font-weight:600;letter-spacing:-.01em}
+html body h2:not(.eyebrow){font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-stretch:85%;letter-spacing:.01em;line-height:1.12}
+html body h2.eyebrow,html body h2:not(.eyebrow){font-size:clamp(24px,2.4vw,34px);line-height:1.12}
+html body p.eyebrow{font-size:13px;line-height:1.5;font-weight:700;letter-spacing:.08em}
+html body :is(h1,.eyebrow){font-family:var(--f-display);text-transform:uppercase;font-weight:800;font-stretch:85%;letter-spacing:.01em}
+html body .hero h1{font-size:clamp(32px,3.6vw,52px);line-height:1.02;max-width:none}
+html body .nav a.l{font-family:var(--f-display)}
+html body :is(.mono,.meta,.service-num,.project-status){font-family:var(--f-mono)}
 </style></head>
 <body>
 
