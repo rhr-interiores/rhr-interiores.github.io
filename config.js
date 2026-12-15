@@ -85,7 +85,7 @@ window.RHR_CONFIG = {
 document.addEventListener('DOMContentLoaded', function () {
   if (window['ga-disable-G-F2GNEEYPV1']) return;
   const project = location.pathname.split('/')[1];
-  const page = ['cocinas-a-medida','cocina-3-0','escritorio-biblioteca','escritorio-home-office'].includes(project) ? project : 'portada';
+  const page = ['placares-a-medida','cocinas-a-medida','cocina-3-0','escritorio-biblioteca','escritorio-home-office'].includes(project) ? project : 'portada';
   const byId = id => document.getElementById(id);
   const services = ['Cocina','Placar','Living o estudio','Mueble de baño','Otro proyecto'];
   const category = value => services.includes(value) ? value : page;
@@ -100,7 +100,9 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('click', e => {
     const el = e.target.closest('a,button');
     if (!el) return;
-    if (page === 'cocinas-a-medida' && el.dataset.diseno) {
+    if (page === 'placares-a-medida' && el.dataset.diseno) {
+      emit('ver_diseno_placar', el.dataset.diseno);
+    } else if (page === 'cocinas-a-medida' && el.dataset.diseno) {
       emit('ver_diseno_cocina', el.dataset.diseno);
     } else if (page === 'cocinas-a-medida' && el.getAttribute('href') === '/cocina-3-0/') {
       emit('explorar_3d','cocina-3-0');
