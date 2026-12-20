@@ -48,8 +48,7 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
 .cmp.fade .line,.cmp.fade .knob,.cmp.single .line,.cmp.single .knob{display:none}
 .cmp .lbl{position:absolute;top:12px;z-index:3;background:rgba(20,20,18,.72);color:#f4f2ec;border-radius:999px;padding:6px 11px;font:600 12.5px/1 Manrope,Arial,sans-serif;pointer-events:none}.cmp .lbl.a{left:12px}.cmp .lbl.d{right:12px}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.cmp:has(input:focus-visible){outline:3px solid #fc792c;outline-offset:3px}
-.cmp .soon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;text-align:center;pointer-events:none;font:500 clamp(13px,1.5vw,17px)/1.35 Manrope,Arial,sans-serif;color:#252525;white-space:nowrap}
-.cmp .soon b{display:block;font:800 clamp(22px,3vw,38px)/1 Archivo,Arial,sans-serif;font-stretch:85%;text-transform:uppercase;color:#bb4008;margin-bottom:6px}
+.cmp .cycle{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(20,20,18,.72);color:#f4f2ec;border-radius:999px;padding:7px 13px;font:600 12.5px/1 Manrope,Arial,sans-serif;white-space:nowrap;pointer-events:none}.cmp.cycling{cursor:pointer}
 .tools,.one{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:6px 0;border-bottom:1px solid #e1ddd7}
 .tools button,.one button{display:inline-flex;align-items:center;gap:7px;appearance:none;background:none;border:0;padding:8px 2px;font:600 14px/1.2 Manrope,Arial,sans-serif;color:#252525;cursor:pointer}
 .tools svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.side{display:flex;gap:18px}
@@ -78,20 +77,20 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
     <button type="button" data-i="0" class="on" aria-pressed="true"><span class="sh"><img src="/img/etapa-antes-320.jpg" width="320" height="200" alt=""></span><span class="t"><span class="n">01</span>Antes</span></button>
     <button type="button" data-i="1" aria-pressed="false"><span class="sh"><img src="/img/etapa-reforma-320.jpg" width="320" height="200" alt=""></span><span class="t"><span class="n">02</span>Reforma</span></button>
     <button type="button" data-i="2" aria-pressed="false"><span class="sh"><img src="/img/etapa-proyecto-320.jpg" width="320" height="200" alt=""></span><span class="t"><span class="n">03</span>Proyecto</span></button>
-    <button type="button" data-i="3" class="on" aria-pressed="true"><span class="sh"><img src="/img/etapa-obra-320.jpg" width="320" height="200" alt=""></span><span class="t"><span class="n">04</span>En obra</span></button>
-    <button type="button" data-i="4" aria-pressed="false"><span class="sh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.1"/><path d="M12 6.6V12l3.6 2.2"/></svg></span><span class="t"><span class="n">05</span>Final</span></button>
+    <button type="button" data-i="3" aria-pressed="false"><span class="sh"><img src="/img/etapa-obra-320.jpg" width="320" height="200" alt=""></span><span class="t"><span class="n">04</span>En obra</span></button>
+    <button type="button" data-i="4" class="on" aria-pressed="true"><span class="sh"><img src="/img/etapa-final-320.jpg" width="320" height="200" alt=""></span><span class="t"><span class="n">05</span>Final</span></button>
   </div>
   <div class="cmpwrap"><div class="cmp" id="cmp">
     <div class="st l" data-i="0"><img src="/img/etapa-antes-1600.jpg" srcset="/img/etapa-antes-800.jpg 800w, /img/etapa-antes-1600.jpg 1600w" sizes="(min-width:1310px) 1180px, 90vw" width="1600" height="1000" fetchpriority="high" alt="Antes de la reforma: el comedor original, con el muro descubierto y piso de damero"></div>
     <div class="st" data-i="1"><img src="/img/etapa-reforma-1600.jpg" srcset="/img/etapa-reforma-800.jpg 800w, /img/etapa-reforma-1600.jpg 1600w" sizes="(min-width:1310px) 1180px, 90vw" width="1600" height="1000" loading="lazy" alt="Reforma: paredes y techo aplomados con perfilería y yeso, con las conexiones a la vista"></div>
     <div class="st" data-i="2"><img src="/img/etapa-proyecto-1600.jpg" srcset="/img/etapa-proyecto-800.jpg 800w, /img/etapa-proyecto-1600.jpg 1600w" sizes="(min-width:1310px) 1180px, 90vw" width="1600" height="1000" loading="lazy" alt="Proyecto: visualización 3D de la cocina en U, no fotografía de obra terminada"></div>
-    <div class="st r" data-i="3"><img src="/img/obra-1600.jpg?v=3608f63c" srcset="/img/obra-800.jpg?v=d221603d 800w, /img/obra-1600.jpg?v=3608f63c 1600w" sizes="(min-width:1310px) 1180px, 90vw" width="1600" height="1000" alt="Cocina en obra con las puertas de los muebles y el horno instalados, todavía sin mesada ni revestimiento"></div>
-    <div class="st ph" data-i="4"><img src="/img/etapa-proyecto-800.jpg" width="800" height="500" loading="lazy" alt=""></div>
-    <span class="soon" id="soon" hidden><b>Final</b>Fotos de la cocina terminada, muy pronto.</span>
+    <div class="st" data-i="3"><img src="/img/obra-1600.jpg?v=3608f63c" srcset="/img/obra-800.jpg?v=d221603d 800w, /img/obra-1600.jpg?v=3608f63c 1600w" sizes="(min-width:1310px) 1180px, 90vw" width="1600" height="1000" alt="Cocina en obra con las puertas de los muebles y el horno instalados, todavía sin mesada ni revestimiento"></div>
+    <div class="st r" data-i="4"><img src="/img/etapa-final-1600.jpg" srcset="/img/etapa-final-800.jpg 800w, /img/etapa-final-1600.jpg 1600w" sizes="(min-width:1310px) 1180px, 90vw" width="1600" height="1000" alt="Simulación de la cocina terminada, hecha con IA a partir de la foto de la obra"></div>
+    <span class="cycle" id="cycle" aria-live="polite" hidden></span>
     <span class="line" aria-hidden="true"></span>
     <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-    <span class="lbl a" aria-hidden="true">Antes</span><span class="lbl d" aria-hidden="true">En obra</span>
-    <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Mover el corte entre Antes y En obra">
+    <span class="lbl a" aria-hidden="true">Antes</span><span class="lbl d" aria-hidden="true">Final · simulación</span>
+    <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Mover el corte entre Antes y Final">
   </div></div>
   <div class="tools" id="tools"><button type="button" id="mode" role="switch" aria-checked="false" aria-controls="mix"><span class="sw" aria-hidden="true"></span>Superponer</button><span class="side"><button type="button" id="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4m5 14H4l4 4"/></svg>Intercambiar</button><button type="button" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M2 12h6m-3-3 3 3-3 3m17-3h-6m3-3-3 3 3 3"/></svg>Centrar</button></span></div>
   <div class="mix" id="mix" hidden><div class="meter"><span><b id="nameL"></b><output id="numL"></output></span><span><output id="numR"></output><b id="nameR"></b></span></div><input id="mixR" type="range" min="0" max="100" step="0.5" value="50" aria-label="Superposición"></div>
@@ -108,7 +107,7 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
     <li><div><h3>Reforma</h3><p>Se corrigieron los plomos de todas las paredes y del techo con perfilería y yeso, para armar el nuevo espacio de la cocina.</p></div></li>
     <li><div><h3>Proyecto</h3><p>Diseñamos la cocina en 3D: una U con mesada de granito negro, frentes gris cashmere y torre de horno y microondas. El modelo se puede recorrer en el <a class="under" href="/cocina-3-0/">visor 3D</a>, abriendo puertas y cajones.</p></div></li>
     <li><div><h3>En obra</h3><p>Los muebles a medida ya están armados, con las puertas y el horno instalados. Faltan la mesada y el revestimiento.</p></div></li>
-    <li><div><h3>Final</h3><p>Las fotos de la cocina terminada llegan muy pronto.</p></div></li>
+    <li><div><h3>Final</h3><p>Por ahora es una simulación de la cocina terminada, hecha con IA a partir de la foto de la obra, hasta tener las fotos reales. Si elegís solo «Final» y tocás la foto, ves el especiero, los cajones y los aéreos abiertos.</p></div></li>
   </ol>
 </div></section>
 
@@ -137,10 +136,12 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
     "En la reforma se corrigieron los plomos de todas las paredes y del techo con perfilería y yeso, para armar el nuevo espacio de la cocina.",
     "«Proyecto» muestra el diseño en 3D.",
     "«En obra» reúne en una sola vista las fotos del montaje.",
-    ""
+    "«Final» es una simulación hecha con IA a partir de la foto de la obra, hasta tener la foto real."
   ];
-  var FINAL = 4, pair = [0, 3], single = null, cut = 50, blend = 50, fading = false, drag = null;
-  var mode = $("mode"), mixBox = $("mix"), mix = $("mixR"), tools = $("tools"), one = $("one"), soon = $("soon");
+  var finals = [["final", "Cerrada", "Simulación de la cocina terminada, hecha con IA a partir de la foto de la obra"], ["final-especiero", "Especiero", "Simulación con el especiero extraíble abierto, junto al anafe"], ["final-cajones", "Cajones", "Simulación con los cajones de cubiertos y ollas abiertos"], ["final-aereos", "Aéreos abiertos", "Simulación con los aéreos y la vitrina abiertos"]], fi = 0, preloaded = false;
+  function tag(i) { return i === 4 ? "Final · simulación" : names[i]; }
+  var FINAL = 4, pair = [0, 4], single = null, cut = 50, blend = 50, fading = false, drag = null;
+  var mode = $("mode"), mixBox = $("mix"), mix = $("mixR"), tools = $("tools"), one = $("one"), cyc = $("cycle"), finalImg = layers[4].querySelector("img");
   var lblA = cmp.querySelector(".lbl.a"), lblD = cmp.querySelector(".lbl.d");
   function lim(v) { return Math.max(0, Math.min(100, Math.round(v * 2) / 2)); }
   function pct(v) { return String(v).replace(".", ",") + " %"; }
@@ -154,20 +155,13 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
     $("numL").textContent = pct(100 - blend); $("numR").textContent = pct(blend);
     lblA.style.visibility = (solo || (isMix ? blend < 100 : state * w / 100 > lblA.offsetWidth + 24)) ? "visible" : "hidden";
     lblD.style.visibility = (!solo && (isMix ? blend > 0 : (100 - state) * w / 100 > lblD.offsetWidth + 24)) ? "visible" : "hidden";
-    var missing = l === FINAL || r === FINAL; soon.hidden = !missing;
-    if (missing) {
-      var left = l === FINAL, part = left ? state : 100 - state;
-      soon.style.left = (solo || isMix ? 50 : left ? part / 2 : 100 - part / 2) + "%";
-      soon.style.opacity = isMix ? Math.min(1, part / 62) : 1;
-      soon.hidden = isMix ? part < 15 : part * w / 100 < Math.max(130, 0.26 * w);
-    }
   }
   function show() {
     var solo = single !== null, s = solo ? [single] : pair, l = solo ? single : pair[0], r = solo ? single : pair[1];
     for (var i = 0; i < layers.length; i++) { layers[i].classList.toggle("l", i === l); layers[i].classList.toggle("r", !solo && i === r); }
     for (var j = 0; j < sbtn.length; j++) { var on = s.indexOf(j) > -1; sbtn[j].classList.toggle("on", on); sbtn[j].setAttribute("aria-pressed", on ? "true" : "false"); }
     cmp.classList.toggle("single", solo); cmp.classList.toggle("fade", fading && !solo);
-    lblA.textContent = names[l]; lblD.textContent = names[r]; $("nameL").textContent = names[l]; $("nameR").textContent = names[r];
+    lblA.textContent = tag(l); lblD.textContent = tag(r); $("nameL").textContent = names[l]; $("nameR").textContent = names[r];
     rng.disabled = solo;
     rng.setAttribute("aria-label", solo ? names[l] : (fading ? "Superponer " : "Mover el corte entre ") + names[l] + " y " + names[r]);
     mix.setAttribute("aria-label", "Superposición entre " + names[l] + " y " + names[r]);
@@ -176,9 +170,19 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
     tools.hidden = solo; one.hidden = !solo; mode.setAttribute("aria-checked", fading ? "true" : "false"); mixBox.hidden = !fading || solo;
     var txt = []; for (var k = 0; k < s.length; k++) if (about[s[k]]) txt.push(about[s[k]]);
     $("about").textContent = txt.join(" ");
+    var cycling = single === FINAL, f = cycling ? fi : 0, base = "/img/etapa-" + finals[f][0];
+    if (finalImg.getAttribute("data-f") !== String(f)) { finalImg.srcset = base + "-800.jpg 800w, " + base + "-1600.jpg 1600w"; finalImg.src = base + "-1600.jpg"; finalImg.alt = finals[f][2]; finalImg.setAttribute("data-f", String(f)); }
+    if (cycling && !preloaded) { preloaded = true; for (var q = 1; q < finals.length; q++) { var im = new Image(); im.src = "/img/etapa-" + finals[q][0] + (innerWidth < 900 ? "-800.jpg" : "-1600.jpg"); } }
+    cmp.classList.toggle("cycling", cycling); cyc.hidden = !cycling;
+    if (cycling) {
+      cyc.textContent = fi === 0 ? "Tocá la foto para abrir los muebles" : finals[fi][1] + " · " + (fi + 1) + " / " + finals.length;
+      $("tip").textContent = "Tocá la foto para ver los muebles abiertos, o elegí otra etapa para comparar.";
+      cmp.tabIndex = 0; cmp.setAttribute("role", "button"); cmp.setAttribute("aria-label", finals[fi][2] + ". Tocá para ver la siguiente.");
+    } else { cmp.removeAttribute("tabindex"); cmp.removeAttribute("role"); cmp.removeAttribute("aria-label"); }
     display();
   }
-  function choose(n) { if (single === null) single = n; else if (n === single) single = null; else { pair = [single, n]; single = null; cut = blend = 50; } show(); }
+  function next() { fi = (fi + 1) % finals.length; show(); RHRTrack("final " + finals[fi][1]); }
+  function choose(n) { fi = 0; if (single === null) single = n; else if (n === single) single = null; else { pair = [single, n]; single = null; cut = blend = 50; } show(); }
   function change(v) { if (fading) blend = lim(v); else cut = lim(v); display(); RHRTrack("comparar"); }
   steps.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var i = +b.getAttribute("data-i"); choose(i); RHRTrack("etapas " + names[i]); });
   $("cancel").addEventListener("click", function () { single = null; show(); });
@@ -192,6 +196,8 @@ footer{padding:20px 0;border-top:1px solid #555}footer .w{flex-wrap:wrap}
   cmp.addEventListener("pointermove", function (e) { if (e.pointerId === drag) fromEv(e); });
   ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (t) { cmp.addEventListener(t, function (e) { if (e.pointerId === drag) drag = null; }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && single !== null) { single = null; show(); } });
+  cmp.addEventListener("click", function () { if (single === FINAL) next(); });
+  cmp.addEventListener("keydown", function (e) { if (single === FINAL && e.target === cmp && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); next(); } });
   addEventListener("resize", display);
   show();
 })();
