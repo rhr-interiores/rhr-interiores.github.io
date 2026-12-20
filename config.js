@@ -85,7 +85,7 @@ window.RHR_CONFIG = {
 document.addEventListener('DOMContentLoaded', function () {
   if (window['ga-disable-G-F2GNEEYPV1']) return;
   const project = location.pathname.split('/')[1];
-  const page = ['living-y-home-office','muebles-de-bano-a-medida','placares-a-medida','cocinas-a-medida','cocina-3-0','escritorio-biblioteca','escritorio-home-office'].includes(project) ? project : 'portada';
+  const page = ['living-y-home-office','muebles-de-bano-a-medida','placares-a-medida','cocinas-a-medida','cocina-3-0','reforma-cocina-en-u','escritorio-biblioteca','escritorio-home-office'].includes(project) ? project : 'portada';
   const byId = id => document.getElementById(id);
   const services = ['Cocina','Placar','Living o estudio','Mueble de baño','Otro proyecto'];
   const category = value => services.includes(value) ? value : page;
