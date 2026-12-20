@@ -61,7 +61,7 @@ Sitio: **https://rhrinteriores.com/**
 | `origen-instagram` · `origen-linkedin` | Entró con un link etiquetado (ver abajo). |
 | `portada-abrir-cocina-3-0…` | Desde la portada, entró al visor. |
 | `portada-antes-despues` | Usó el comparador de antes y después. |
-| `portada-etapas-…` · `portada-etapas-superponer` | En «Una cocina, etapa por etapa», tocó esa etapa o activó Superponer. |
+| `portada-etapas-…` · `portada-etapas-superponer` | En «Una cocina real, etapa por etapa», tocó esa etapa o activó Superponer. |
 | `portada-whatsapp` · `portada-telefono` · `portada-instagram` | Tocó esos contactos en la portada. |
 | `portada-formulario-empezado` · `portada-formulario-enviado` | Empezó a completar el formulario o lo envió. |
 | `modelo-cargado` | El 3D terminó de cargar. |
